@@ -38,5 +38,7 @@ Do not draft a chase email when:
 
 ## Sign-off
 
-  Moe
-  One (withone.ai)
+Replace these two lines with your own name and company before your first run.
+
+  Your Name
+  Your Company (yourcompany.com)

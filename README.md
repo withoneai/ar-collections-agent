@@ -23,15 +23,18 @@ Run it and for every customer with overdue invoices it:
 ```
 $ npm start
 
-4 overdue invoices across 2 customers
+4 overdue invoices across 3 customers
 
 ── Amy's Bird Sanctuary  $478.75 across 2 invoices, oldest 34 days overdue
-   firm: Reliable payer historically, likely an oversight, worth a direct ask.
-   gmail draft created (r-38402...) with 2 invoice PDFs
+   firm: Partial payment three weeks ago, but two invoices still open, worth a direct ask.
+   gmail draft created (r-53552...) with 2 invoice PDFs
 
-── Sonnenschein Family Store  $362.07 across 2 invoices, oldest 61 days overdue
-   final notice: Two months overdue with no partial payment, escalate per policy.
-   gmail draft created (r-38403...) with 2 invoice PDFs
+── Sonnenschein Family Store  $362.07 across 1 invoice, oldest 61 days overdue
+   final notice: Two months overdue with no payments on record, escalate per policy.
+   gmail draft created (r76353...) with 1 invoice PDF
+
+── Dylan Sollfrank  $18.00 across 1 invoice, oldest 5 days overdue
+   skipped: balance is under the $25 minimum, mention it on the next regular invoice instead.
 ```
 
 Both platform calls (QuickBooks, Gmail) go through [One](https://withone.ai), so there is exactly one auth setup and one SDK instead of two API integrations, an OAuth dance with Intuit, and a MIME encoder for Gmail.
@@ -119,7 +122,7 @@ Behavior worth knowing:
 
 - **Log every chase to a sheet or CRM**: `@withone/sdk` ships typed actions for Google Sheets, Airtable, HubSpot, and Attio. Append a row after each draft.
 - **Slack alert on final notices**: post accounts that hit the last rung of the ladder to your finance channel via the One Slack actions.
-- **Run it weekly**: it is idempotent per run (drafts, never sends), so a Monday-morning cron gives your team a reviewed-and-ready chase queue.
+- **Run it weekly**: a Monday-morning cron gives your team a reviewed-and-ready chase queue. It has no memory between runs, so re-running against the same overdue invoices drafts them again. Because it only ever drafts, a duplicate costs you a delete rather than an embarrassing second email. If you want it to skip what it already chased, log each draft to a sheet (see above) and filter on that.
 
 ## License
 
