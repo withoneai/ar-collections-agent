@@ -20,6 +20,8 @@ Run it and for every customer with overdue invoices it:
 3. **Writes the chase email with Claude**, following the collections policy you describe in plain English in `config/policy.md`: your tone ladder (friendly reminder, firm, final notice), your skip rules, your sign-off.
 4. **Creates a Gmail draft** addressed to the customer's email on file, with the actual invoice PDFs from QuickBooks attached. It never sends; you review and hit send.
 
+Sample output (invoice figures from a QuickBooks sample company):
+
 ```
 $ npm start
 
